@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MyPDF</string>
+
+    <string name="empty_title">Open a PDF, Markdown or text file to start reading</string>
+    <string name="empty_privacy_note">MyPDF has no internet access and keeps no history.\nFiles are read in place and never copied to app storage.</string>
+    <string name="action_open">Open file</string>
+    <string name="action_search">Search</string>
+    <string name="action_more">More options</string>
+    <string name="action_close_search">Close search</string>
+    <string name="action_previous_match">Previous match</string>
+    <string name="action_next_match">Next match</string>
+    <string name="action_go_to_page">Go to page</string>
+    <string name="action_night_mode">Night reading</string>
+    <string name="action_block_screenshots">Block screenshots</string>
+    <string name="action_close_document">Close document</string>
+    <string name="action_about">About</string>
+    <string name="action_zoom_in">Zoom in</string>
+    <string name="action_zoom_out">Zoom out</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_copy">Copy link</string>
+
+    <string name="loading">Opening document</string>
+    <string name="page_description">Page %1$d of %2$d</string>
+    <string name="page_indicator">%1$d / %2$d</string>
+    <string name="search_hint">Find in document</string>
+    <string name="search_count">%1$d of %2$d</string>
+    <string name="search_no_results">No matches</string>
+    <string name="search_searching">Searching</string>
+    <plurals name="search_truncated">
+        <item quantity="one">Showing the first %1$d match</item>
+        <item quantity="other">Showing the first %1$d matches</item>
+    </plurals>
+
+    <string name="password_title">Password protected</string>
+    <string name="password_message">Enter the password for this document. MyPDF never stores it.</string>
+    <string name="password_label">Password</string>
+    <string name="password_wrong">Incorrect password. Try again.</string>
+
+    <string name="go_to_page_label">Page number (1 to %1$d)</string>
+
+    <string name="external_link_title">External link</string>
+    <string name="external_link_message">MyPDF never opens links, so nothing leaves this device. You can copy the address and open it yourself if you trust it.</string>
+
+    <string name="error_title">Could not open this file</string>
+    <string name="error_not_pdf">The file is not a valid PDF, or it is damaged.</string>
+    <string name="error_not_text">This is not a text file, or it is damaged.</string>
+    <string name="error_too_large">The file is too large to open.</string>
+    <string name="error_cannot_read">MyPDF does not have permission to read this file, or it is no longer available.</string>
+    <string name="error_unsupported_source">Only files shared through the system picker or another app can be opened.</string>
+
+    <string name="about_title">About MyPDF</string>
+    <string name="about_body">Version %1$s\n\nA private viewer for PDF, Markdown and text files. No internet permission, no analytics, no ads, no history, no backups.\n\nFree software under the GNU General Public License v3.0.\nSource: github.com/sw00t/MyPDF-android</string>
+
+    <!-- Markdown and text files -->
+    <string name="action_larger_text">Larger text</string>
+    <string name="action_smaller_text">Smaller text</string>
+    <string name="image_label">Image</string>
+    <string name="task_done">Done</string>
+    <string name="task_open">Not done</string>
+    <string name="empty_document">This file is empty.</string>
+    <!-- Annotation -->
+    <string name="action_draw">Draw</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_save_copy">Save a copy</string>
+    <string name="action_copy_text">Copy</string>
+    <string name="action_close_selection">Close</string>
+    <string name="action_remove_highlight">Remove highlight</string>
+    <string name="action_pen">Pen</string>
+    <string name="action_eraser">Eraser</string>
+    <string name="action_done">Done</string>
+    <string name="action_discard">Discard</string>
+    <string name="highlight_in">Highlight in %1$s</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_black">Black</string>
+    <string name="color_red">Red</string>
+    <string name="color_purple">Purple</string>
+    <string name="line_thin">Thin line</string>
+    <string name="line_medium">Medium line</string>
+    <string name="line_thick">Thick line</string>
+    <string name="unsaved_title">Save your changes?</string>
+    <string name="unsaved_message">Your highlights and drawings exist only in memory. Save a copy to keep them. The original file is never changed.</string>
+    <string name="message_saved">Copy saved</string>
+    <string name="message_save_over_original">That is the original file. Choose a new name to save a copy.</string>
+    <string name="message_save_failed">Could not save the copy</string>
+</resources>

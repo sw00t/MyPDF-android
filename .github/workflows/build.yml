@@ -1,0 +1,88 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: the workflow can read the repository and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Actions are pinned to full commit SHAs so a moved tag cannot change what runs.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+
+      - name: Install Android 17 SDK platform
+        run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+
+      # Verifies gradle-wrapper.jar against Gradle's published checksums.
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+
+      - name: Unit tests, lint and builds
+        run: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleDebug assembleRelease assembleDebugAndroidTest
+
+      # If dependency verification fails, keep Gradle's report so the cause is visible.
+      - name: Upload dependency verification report
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dependency-verification-report
+          path: build/reports/dependency-verification/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Fails closed: a missing APK or an aapt2 error fails the step, and the only
+      # line allowed is the app's own signature-level receiver permission.
+      - name: Verify the APKs request no permissions
+        run: |
+          set -euo pipefail
+          AAPT2="$ANDROID_HOME/build-tools/37.0.0/aapt2"
+          ALLOWED="uses-permission: name='io.github.sw00t.mypdf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+          for APK in app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/debug/app-debug.apk; do
+            test -f "$APK"
+            DUMP=$("$AAPT2" dump permissions "$APK")
+            UNEXPECTED=$(printf '%s\n' "$DUMP" | grep '^uses-permission' | grep -vxF "$ALLOWED" || true)
+            if [ -n "$UNEXPECTED" ]; then
+              echo "Unexpected permissions in $APK:"
+              echo "$UNEXPECTED"
+              exit 1
+            fi
+            echo "$APK: no permissions requested."
+          done
+
+      # AndroidX can start code that writes profiles or asks for fonts. The manifest
+      # removes both; make sure a dependency update does not bring them back.
+      - name: Verify the disabled AndroidX initializers stay disabled
+        run: |
+          set -euo pipefail
+          MANIFEST=$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump xmltree --file AndroidManifest.xml app/build/outputs/apk/release/app-release-unsigned.apk)
+          printf '%s\n' "$MANIFEST" | grep -q 'E: application'
+          if printf '%s\n' "$MANIFEST" | grep -E 'EmojiCompatInitializer|ProfileInstaller|ProfileInstallReceiver'; then
+            echo "A disabled initializer is back."
+            exit 1
+          fi
+
+      # Debug build for testing only. It is debuggable and not optimized.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mypdf-debug-build-for-testing-only
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
