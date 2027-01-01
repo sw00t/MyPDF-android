@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MyPDF</string>
+    <string name="app_name">MyReader</string>
 
     <string name="empty_title">Open a PDF, Markdown or text file to start reading</string>
-    <string name="empty_privacy_note">MyPDF has no internet access and keeps no history.\nFiles are read in place and never copied to app storage.</string>
+    <string name="empty_privacy_note">MyReader has no internet access and keeps no history.\nFiles are read in place and never copied to app storage.</string>
     <string name="action_open">Open file</string>
     <string name="action_search">Search</string>
     <string name="action_more">More options</string>
@@ -35,24 +35,25 @@
     </plurals>
 
     <string name="password_title">Password protected</string>
-    <string name="password_message">Enter the password for this document. MyPDF never stores it.</string>
+    <string name="password_message">Enter the password for this document. MyReader never stores it.</string>
     <string name="password_label">Password</string>
     <string name="password_wrong">Incorrect password. Try again.</string>
 
     <string name="go_to_page_label">Page number (1 to %1$d)</string>
 
     <string name="external_link_title">External link</string>
-    <string name="external_link_message">MyPDF never opens links, so nothing leaves this device. You can copy the address and open it yourself if you trust it.</string>
+    <string name="external_link_message">MyReader never opens links, so nothing leaves this device. You can copy the address and open it yourself if you trust it.</string>
 
     <string name="error_title">Could not open this file</string>
     <string name="error_not_pdf">The file is not a valid PDF, or it is damaged.</string>
+    <string name="error_password_unsupported">This PDF has a password. This phone needs a newer Google Play system update to open it.</string>
     <string name="error_not_text">This is not a text file, or it is damaged.</string>
     <string name="error_too_large">The file is too large to open.</string>
-    <string name="error_cannot_read">MyPDF does not have permission to read this file, or it is no longer available.</string>
+    <string name="error_cannot_read">MyReader does not have permission to read this file, or it is no longer available.</string>
     <string name="error_unsupported_source">Only files shared through the system picker or another app can be opened.</string>
 
-    <string name="about_title">About MyPDF</string>
-    <string name="about_body">Version %1$s\n\nA private viewer for PDF, Markdown and text files. No internet permission, no analytics, no ads, no history, no backups.\n\nFree software under the GNU General Public License v3.0.\nSource: github.com/sw00t/MyPDF-android</string>
+    <string name="about_title">About MyReader</string>
+    <string name="about_body">Version %1$s\n\nA private viewer for PDF, Markdown and text files. No internet permission, no analytics, no ads, no history, no backups.\n\nFree software under the GNU General Public License v3.0.\nSource: github.com/sw00t/MyReader-android</string>
 
     <!-- Markdown and text files -->
     <string name="action_larger_text">Larger text</string>
@@ -86,6 +87,10 @@
     <string name="line_thick">Thick line</string>
     <string name="unsaved_title">Save your changes?</string>
     <string name="unsaved_message">Your highlights and drawings exist only in memory. Save a copy to keep them. The original file is never changed.</string>
+    <string name="about_view_only">On this phone, PDFs can only be viewed. Highlights, notes, drawings and filled-in form fields already in a file are not shown. Showing them, search, links, copying, highlighting, drawing and saving a copy need a newer Google Play system update.</string>
+    <string name="about_no_annotations">On this phone, drawings, stamps and text boxes already in a PDF may not be shown. Showing them, highlighting, drawing and saving a copy need a newer Google Play system update.</string>
+    <string name="message_parts_missing">This phone cannot show highlights, notes, drawings or filled-in form fields in PDFs. This file may look incomplete.</string>
+    <string name="message_drawings_missing">This phone may not show drawings, stamps or text boxes in PDFs. This file may look incomplete.</string>
     <string name="message_saved">Copy saved</string>
     <string name="message_save_over_original">That is the original file. Choose a new name to save a copy.</string>
     <string name="message_save_failed">Could not save the copy</string>

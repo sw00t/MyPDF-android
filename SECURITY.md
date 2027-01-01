@@ -8,7 +8,7 @@ Only the latest release receives security fixes.
 
 Please report vulnerabilities privately through GitHub's
 "Report a vulnerability" button on the repository's Security tab
-(https://github.com/sw00t/MyPDF-android/security/advisories/new).
+(https://github.com/sw00t/MyReader-android/security/advisories/new).
 Do not open a public issue for security problems.
 
 Include the Android version, the app version, steps to reproduce, and if possible
@@ -16,15 +16,17 @@ a sample file. Do not attach documents that contain personal information.
 
 ## Threat model
 
-MyPDF treats every PDF, Markdown and text file as untrusted input.
+MyReader treats every PDF, Markdown and text file as untrusted input.
 
-- **PDF parsing** is done by Android's built-in `PdfRenderer` (based on PDFium). The
+- **PDF parsing** is done by Android's own PDF component (based on PDFium). The
   parser ships with the operating system rather than inside the app, so fixes arrive
-  through Android system updates instead of depending on an app release. If a hostile
+  through Google Play system updates and Android updates instead of depending on an app
+  release. A phone that no longer gets updates may have known flaws in its parser, most of
+  all Android 12 to 14 phones where MyReader can only view PDFs. If a hostile
   document did compromise the app process, that process has no network and no
   storage permissions.
 - **Markdown parsing** is done by the bundled commonmark-java library, a memory-safe
-  Java parser. It ships inside the app, so a fix for it needs a new MyPDF release.
+  Java parser. It ships inside the app, so a fix for it needs a new MyReader release.
   The result is drawn as native text: raw HTML is shown as text, and images and other
   remote content are never loaded.
 - **No network**: without the `INTERNET` permission, the app process cannot open network

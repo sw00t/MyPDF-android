@@ -1,4 +1,4 @@
-# MyPDF has no reflection, serialization or JNI of its own, so no keep rules are
+# MyReader has no reflection, serialization or JNI of its own, so no keep rules are
 # needed beyond the defaults shipped by AndroidX.
 
 # Strip any logging that a future change might add by mistake. Logs can leak

@@ -4,8 +4,8 @@
     <application>
         <!-- Test APK only. Never part of the app. -->
         <provider
-            android:name="io.github.sw00t.mypdf.fixtures.FixtureProvider"
-            android:authorities="io.github.sw00t.mypdf.test.fixtures"
+            android:name="io.github.sw00t.myreader.fixtures.FixtureProvider"
+            android:authorities="io.github.sw00t.myreader.test.fixtures"
             android:exported="true"
             tools:ignore="ExportedContentProvider" />
     </application>

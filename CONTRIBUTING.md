@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. A few rules keep MyPDF private and secure:
+Thanks for helping. A few rules keep MyReader private and secure:
 
 1. **No network code, ever.** Pull requests that add the `INTERNET` permission, network
    libraries, analytics, crash reporting or ads will not be accepted.
@@ -16,7 +16,7 @@ Thanks for helping. A few rules keep MyPDF private and secure:
 ./gradlew testDebugUnitTest lintRelease assembleRelease
 ```
 
-Add unit tests for pure logic. Code that touches `PdfRenderer` belongs in the
+Add unit tests for pure logic. Code that touches the PDF component belongs in the
 instrumented tests under `app/src/androidTest`.
 
 The app has no telemetry, but Google's, JetBrains' and Gradle's build tools have their own

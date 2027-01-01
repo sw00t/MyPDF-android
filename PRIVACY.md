@@ -2,14 +2,14 @@
 
 _Last updated: 31 December 2026_
 
-MyPDF collects no data. This policy explains exactly what the app does with the
+MyReader collects no data. This policy explains exactly what the app does with the
 documents you open.
 
 ## What the app accesses
 
 - **Only the file you choose.** When you pick a PDF, Markdown or text file in the system file picker, or
-  open or share one from another app, Android gives MyPDF temporary permission to read
-  that single file. MyPDF cannot see any other file.
+  open or share one from another app, Android gives MyReader temporary permission to read
+  that single file. MyReader cannot see any other file.
 - **The file's display name**, so it can be shown in the toolbar.
 
 ## What the app does not do
@@ -29,7 +29,7 @@ documents you open.
   memory while they are open.
 - It does not change the files you open, and it refuses to save a copy over the original. Highlights and drawings stay in memory until
   you choose "Save a copy", and then they are written only to the new file you name,
-  in the place you pick in Android's save screen. That is the only time MyPDF writes a
+  in the place you pick in Android's save screen. That is the only time MyReader writes a
   file.
 - It does not keep a history of opened files, reading positions or settings, and it does
   not put selected text, scroll position or zoom in the state Android saves for apps.
@@ -39,13 +39,13 @@ documents you open.
 
 ## Data you type
 
-- **Document passwords** are given to Android's PDF renderer to unlock the file. MyPDF
+- **Document passwords** are given to Android's PDF component to unlock the file. MyReader
   keeps the password in memory until the document is closed, because saving a copy needs
   it again. It is never written anywhere.
 - **Search terms** are held in memory while the search bar is open.
 - Neither is written to the saved state Android keeps when the app goes to the background.
 
-MyPDF asks your keyboard not to learn anything typed in the app (the "incognito" flag),
+MyReader asks your keyboard not to learn anything typed in the app (the "incognito" flag),
 and the password field is marked as a password field. Your keyboard app is separate
 software with its own privacy policy, and a keyboard can ignore these requests. For
 sensitive documents, consider a keyboard you trust to honor them.
@@ -53,40 +53,46 @@ sensitive documents, consider a keyboard you trust to honor them.
 ## Saved copies
 
 A saved copy contains the original document plus the highlights and drawings that are
-on screen when you save. Anything you undid, erased or removed is left out. MyPDF does
+on screen when you save. Anything you undid, erased or removed is left out. MyReader does
 not add your name, device, app name or the time to it.
 
 A copy does keep everything else the original contains, including its author, dates,
-document ID and any hidden data. MyPDF does not clean metadata. Android may give each
+document ID and any hidden data. MyReader does not clean metadata. Android may give each
 copy a new random document ID. Drawings are stored in a way that could show the copy
-was made with MyPDF.
+was made with MyReader.
 
 ## What others can still see
 
-- **The app or cloud service a file comes from** can tell that MyPDF opened it, and when.
+- **The app or cloud service a file comes from** can tell that MyReader opened it, and when.
 - **Accessibility services** you have turned on, such as TalkBack, can read the screen,
   as in any app.
 - **Assistants and screen search** may take a picture of the screen when you start them.
   Turn on "Block screenshots" to prevent that.
 - **Android itself** keeps its own technical files for every app, such as graphics caches.
-  They hold no document text.
+  They hold no document text. Android's PDF component also notes technical facts about each
+  PDF any app opens, such as its size, page count and loading time, in the phone's own
+  diagnostics. Names and contents are not included. MyReader cannot turn this off.
 
 ## Clipboard
 
-Anything you copy in MyPDF goes on the system clipboard, marked as sensitive so that
-Android hides its preview. Apps that can read the clipboard (such as your keyboard) may
+Anything you copy in MyReader goes on the system clipboard, marked as sensitive so that
+Android 13 and newer hide its preview. Android 12 ignores the mark. Apps that can read the clipboard (such as your keyboard) may
 still see it.
 
 ## Recent apps
 
-MyPDF asks Android not to save its task in the on-disk recent apps list, and to
+MyReader asks Android not to save its task in the on-disk recent apps list, and to
 remove it from Recents when you leave the app with Back. Android itself may still keep
-short-lived records of which app handled a file, outside MyPDF's control.
+short-lived records of which app handled a file, outside MyReader's control.
 
 ## Screenshots
 
-Page content is always hidden from the recent apps overview. You can also turn on
-"Block screenshots" from the menu for the current session.
+On Android 13 and newer, page content is always hidden from the recent apps overview. You
+can also turn on "Block screenshots" from the menu for the current session.
+
+Android 12 has no separate setting for the recent apps overview. There, "Block
+screenshots" starts switched on and does both jobs. If you turn it off, page content can
+appear in the recent apps overview until you close MyReader.
 
 ## Changes
 
@@ -95,4 +101,4 @@ repository, with its history visible in version control.
 
 ## Contact
 
-Open an issue at https://github.com/sw00t/MyPDF-android/issues.
+Open an issue at https://github.com/sw00t/MyReader-android/issues.

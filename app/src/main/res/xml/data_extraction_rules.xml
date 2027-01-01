@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MyPDF stores nothing, and nothing may be backed up or transferred to a new device. -->
+<!-- MyReader stores nothing, and nothing may be backed up or transferred to a new device. -->
 <data-extraction-rules>
     <cloud-backup disableIfNoEncryptionCapabilities="true">
         <exclude domain="root" path="." />

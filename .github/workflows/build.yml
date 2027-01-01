@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           AAPT2="$ANDROID_HOME/build-tools/37.0.0/aapt2"
-          ALLOWED="uses-permission: name='io.github.sw00t.mypdf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+          ALLOWED="uses-permission: name='io.github.sw00t.myreader.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
           for APK in app/build/outputs/apk/release/app-release-unsigned.apk app/build/outputs/apk/debug/app-debug.apk; do
             test -f "$APK"
             DUMP=$("$AAPT2" dump permissions "$APK")
@@ -83,6 +83,6 @@ jobs:
       # Debug build for testing only. It is debuggable and not optimized.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: mypdf-debug-build-for-testing-only
+          name: myreader-debug-build-for-testing-only
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14

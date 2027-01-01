@@ -1,10 +1,15 @@
-# MyPDF
+# MyReader
+
+_Called MyPDF up to version 0.2.2. Android treats MyReader as a separate app, so install it
+and then uninstall MyPDF. Neither stores anything, so there is nothing to move over. It is
+signed with the same key, whose certificate still says `CN=MyPDF`._
 
 A private, open source viewer for PDF, Markdown and plain text files on Android. No internet access, no tracking,
 no history, no backups. Documents are read in place and never copied to app
 storage.
 
-Android 17 (API 37) first. Support for older Android versions is on the roadmap.
+Works on Android 12 (API 31) and newer. Support for Android 12 to 16 is in beta: it is
+tested on emulators, not yet on real phones.
 
 ## Download
 
@@ -12,6 +17,26 @@ Get the latest APK from [Releases](../../releases/latest). Each release lists th
 APK's SHA-256 checksum and the signing certificate fingerprint, so you can check the
 file before installing it. Every release is signed with the same key, so updates
 install over the previous version.
+
+## What works on which phone
+
+Android's PDF component is updated through Google Play system updates, so what MyReader can
+do with PDFs depends on those updates as well as the Android version.
+
+| Phone | PDF viewing | Search, links, copying text, passwords | Highlighting, drawing, saving a copy |
+| --- | --- | --- | --- |
+| Android 17 | Yes | Yes | Yes |
+| Android 15 and 16 | Yes | Yes | With recent Google Play system updates |
+| Android 12 to 14 | Yes | With Google Play system updates | With recent Google Play system updates |
+
+Buttons for anything your phone cannot do are hidden, and About says what is missing.
+
+**A PDF can look incomplete on phones without these updates.** With viewing only, highlights,
+notes, drawings and filled-in form fields already in the file are not shown. With search
+but no drawing, drawings, stamps and text boxes may not be shown. MyReader says so each time you
+open a PDF on such a phone.
+
+Markdown and text files work the same everywhere.
 
 ## Features
 
@@ -31,12 +56,13 @@ install over the previous version.
 - Markdown and text files are read-only, with search, copy and adjustable text size (pinch or menu)
 - Night reading mode (inverted PDF pages, dark colors for text)
 - Zoom in and out from TalkBack's actions menu
-- Optional screenshot blocking, and page content is always hidden from the recent apps screen
+- Optional screenshot blocking, and page content is hidden from the recent apps screen
+  (on Android 12 this needs screenshot blocking, which starts switched on there)
 - Material You theming that follows your wallpaper and the system dark mode
 
 ## Privacy
 
-MyPDF has no way to connect to the internet and no tracking, analytics or identifiers of any kind.
+MyReader has no way to connect to the internet and no tracking, analytics or identifiers of any kind.
 
 | Guarantee | How it is enforced |
 | --- | --- |
@@ -49,10 +75,10 @@ MyPDF has no way to connect to the internet and no tracking, analytics or identi
 | No logging | The app does not log, and release builds strip any `android.util.Log` call. |
 | No trackers, ads or analytics | None. Runtime dependencies are AndroidX, Jetpack Compose, Kotlin and kotlinx libraries, the commonmark-java Markdown parser, plus a few small support artifacts (see the license table below). |
 | Incognito typing | Every text field asks the keyboard not to learn what you type (`IME_FLAG_NO_PERSONALIZED_LEARNING`), and the password field is a real password field. |
-| Selected text stays put | In Markdown and text files the selection menu offers only Copy and Select all. Android's usual extras that hand text to other apps (translate, web search) are filtered out, smart selection is off, and copied text is flagged as sensitive. |
+| Selected text stays put | In Markdown and text files the selection menu offers only Copy and Select all. Android's usual extras that hand text to other apps (translate, web search) are filtered out, smart selection is off, and copied text is flagged as sensitive (Android 12 ignores the flag). |
 | Screen text stays in the app | The text on screen is not given to the phone's assistant or to Android's content capture, autofill or translation services. (An assistant can still take a picture of the screen unless "Block screenshots" is on.) Accessibility services such as TalkBack still work. |
 | Markdown cannot load anything | Markdown is drawn as native text, not in a web view. Images are shown as their description, raw HTML is shown as text, and no script or remote content can run or load. |
-| No third-party PDF engine | Rendering, search and links use Android's built-in `PdfRenderer`. No PDF parsing code is bundled. The only native code in the APK is a small AndroidX graphics helper (`androidx.graphics.path`) used by Compose. |
+| No third-party PDF engine | Rendering, search and links use Android's own PDF component. No PDF parsing code is bundled. The only native code in the APK is a small AndroidX graphics helper (`androidx.graphics.path`) used by Compose. |
 
 See [PRIVACY.md](PRIVACY.md) for the full privacy policy.
 
@@ -64,13 +90,13 @@ After building, list what the APK asks for:
 $ANDROID_HOME/build-tools/37.0.0/aapt2 dump permissions app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
-The only entry is `io.github.sw00t.mypdf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, a
+The only entry is `io.github.sw00t.myreader.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, a
 signature-level permission AndroidX defines so that only this app can reach its own
 internal broadcast receivers. It grants no access to anything.
 
 If you scan the APK yourself, you will find a few names that look like tracking but are
 not: AndroidX compares `Build.FINGERPRINT` with the name of a test tool, labels open
-dialogs with a random ID in memory, and contains profile and font code that MyPDF has
+dialogs with a random ID in memory, and contains profile and font code that MyReader has
 switched off. CI checks that it stays off.
 
 ## Building
@@ -85,7 +111,7 @@ echo "sdk.dir=/path/to/android-sdk" > local.properties
 ./gradlew assembleDebug            # app/build/outputs/apk/debug/app-debug.apk
 ./gradlew testDebugUnitTest        # JVM unit tests
 ./gradlew lintRelease              # Android lint
-./gradlew connectedDebugAndroidTest   # renderer tests, needs an Android 17 device or emulator
+./gradlew connectedDebugAndroidTest   # renderer tests, needs a device or emulator
 ```
 
 The Gradle wrapper download is pinned by SHA-256 in `gradle/wrapper/gradle-wrapper.properties`, and every
@@ -119,15 +145,15 @@ To create a key (on your own computer; keep the keystore and passwords backed up
 because losing them means future updates cannot install over existing installs):
 
 ```sh
-keytool -genkeypair -keystore mypdf-release.jks -alias mypdf \
-  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=MyPDF"
-base64 -w0 mypdf-release.jks   # on macOS: base64 -i mypdf-release.jks
+keytool -genkeypair -keystore myreader-release.jks -alias myreader \
+  -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=MyReader"
+base64 -w0 myreader-release.jks   # on macOS: base64 -i myreader-release.jks
 ```
 
 Local release builds come out unsigned. To sign one yourself:
 
 ```sh
-apksigner sign --ks my-release-key.jks --out mypdf.apk app/build/outputs/apk/release/app-release-unsigned.apk
+apksigner sign --ks my-release-key.jks --out myreader.apk app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
 Never commit keystores. They are listed in `.gitignore`.
@@ -135,11 +161,12 @@ Never commit keystores. They are listed in `.gitignore`.
 ## Project layout
 
 ```
-app/src/main/kotlin/io/github/sw00t/mypdf/
+app/src/main/kotlin/io/github/sw00t/myreader/
   MainActivity.kt          Entry point, window security flags, file picker
   IncomingIntent.kt        Validates "Open with" and "Share" intents (content:// only)
   pdf/PdfSource.kt         Opens a URI read-only, memfd fallback for streams
-  pdf/PdfDoc.kt            Thread-safe wrapper around PdfRenderer
+  pdf/PdfDoc.kt            Thread-safe access to an open PDF
+  pdf/PdfEngine.kt         Android's two PDF components, and what this phone supports
   pdf/Model.kt             Plain data types
   text/TextSource.kt       Reads and decodes text files in memory
   text/MarkdownParser.kt   Markdown to a flat list of blocks (unit tested)
@@ -161,9 +188,7 @@ app/src/main/kotlin/io/github/sw00t/mypdf/
 
 ## Roadmap
 
-- Lower `minSdk` for wider compatibility. Search, links and passwords use APIs from
-  Android 15 (API 35); older versions need either feature fallbacks or the AndroidX
-  PDF library.
+- Testing on real phones with Android 12 to 16
 - Tiled rendering for sharp text at high zoom on very large pages
 - TalkBack access to links inside pages
 - Table of contents (document outline) panel
@@ -190,16 +215,18 @@ app/src/main/kotlin/io/github/sw00t/mypdf/
   code coloring are not supported in Markdown.
 - In Markdown and text files, only text near the screen is kept laid out, so a selection
   stretched over many screens may not copy everything. List bullets and numbers are not copied.
-- MyPDF is offered for every plain text file, because many file managers report `.md`
+- MyReader is offered for every plain text file, because many file managers report `.md`
   files as plain text. It is also offered when an app shares a piece of text rather than
   a file, which it cannot open.
-- Annotations live in memory until you save a copy. If you close the document, MyPDF
+- Annotations live in memory until you save a copy. If you close the document, MyReader
   asks first, but if Android ends the app in the background, unsaved annotations are
   lost. They are never written anywhere automatically.
 - A saved copy of a password-protected PDF keeps the same password.
 - Drawings are saved as standard stamp annotations, and some other PDF apps may show
   them slightly differently.
-- Instrumented tests run on an Android 17 emulator in CI, not yet on a physical device.
+- Automated tests run on emulators for Android 12 to 17. Google offers no emulator for
+  Android 12 to 14 with an updated PDF component, so there only viewing is tested. Search
+  and annotations are tested on newer versions, through the same code.
 
 ## Contributing
 
@@ -207,9 +234,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECUR
 
 ## License
 
-Copyright (C) 2026 MyPDF contributors.
+Copyright (C) 2026 MyReader contributors.
 
-MyPDF is free software: you can redistribute it and/or modify it under the terms of the
+MyReader is free software: you can redistribute it and/or modify it under the terms of the
 GNU General Public License as published by the Free Software Foundation, either version 3
 of the License, or (at your option) any later version. See [LICENSE](LICENSE).
 

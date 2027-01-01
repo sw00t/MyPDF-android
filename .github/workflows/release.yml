@@ -62,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           AAPT2="$ANDROID_HOME/build-tools/37.0.0/aapt2"
-          ALLOWED="uses-permission: name='io.github.sw00t.mypdf.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
+          ALLOWED="uses-permission: name='io.github.sw00t.myreader.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'"
           APK=app/build/outputs/apk/release/app-release-unsigned.apk
           test -f "$APK"
           DUMP=$("$AAPT2" dump permissions "$APK")
@@ -70,6 +70,18 @@ jobs:
           if [ -n "$UNEXPECTED" ]; then
             echo "Unexpected permissions:"
             echo "$UNEXPECTED"
+            exit 1
+          fi
+
+      # AndroidX can start code that writes profiles or asks for fonts. The manifest
+      # removes both; make sure a dependency update does not bring them back.
+      - name: Verify the disabled AndroidX initializers stay disabled
+        run: |
+          set -euo pipefail
+          MANIFEST=$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump xmltree --file AndroidManifest.xml app/build/outputs/apk/release/app-release-unsigned.apk)
+          printf '%s\n' "$MANIFEST" | grep -q 'E: application'
+          if printf '%s\n' "$MANIFEST" | grep -E 'EmojiCompatInitializer|ProfileInstaller|ProfileInstallReceiver'; then
+            echo "A disabled initializer is back."
             exit 1
           fi
 
@@ -96,7 +108,7 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KS"
           BT="$ANDROID_HOME/build-tools/37.0.0"
           mkdir -p dist
-          OUT="dist/MyPDF-$VERSION.apk"
+          OUT="dist/MyReader-$VERSION.apk"
           "$BT/zipalign" -c -P 16 4 app/build/outputs/apk/release/app-release-unsigned.apk
           "$BT/apksigner" sign --ks "$KS" --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" \
             --key-pass env:KEY_PASS --v4-signing-enabled false \
@@ -108,15 +120,15 @@ jobs:
         run: |
           set -euo pipefail
           BT="$ANDROID_HOME/build-tools/37.0.0"
-          APK="dist/MyPDF-$VERSION.apk"
-          "$BT/apksigner" verify --min-sdk-version 37 "$APK"
+          APK="dist/MyReader-$VERSION.apk"
+          "$BT/apksigner" verify --min-sdk-version 31 "$APK"
           CERT=$("$BT/apksigner" verify --print-certs "$APK" | sed -nE 's/^.*[Ss]igner.*certificate SHA-256 digest: //p' | head -n 1)
           test -n "$CERT"
           SHA=$(sha256sum "$APK" | cut -d' ' -f1)
           {
-            echo "MyPDF $VERSION for Android 17 (API 37) and newer."
+            echo "MyReader $VERSION for Android 12 (API 31) and newer. Support for Android 12 to 16 is in beta."
             echo
-            echo "Download **MyPDF-$VERSION.apk** below and open it on your phone to install."
+            echo "Download **MyReader-$VERSION.apk** below and open it on your phone to install."
             echo "Android will ask you to allow installs from your browser or file manager."
             echo
             echo "### Verify the download"
@@ -126,7 +138,7 @@ jobs:
             echo "| APK SHA-256 | \`$SHA\` |"
             echo "| Signing certificate SHA-256 | \`$CERT\` |"
             echo
-            echo "Every MyPDF release is signed with the same certificate. If the certificate"
+            echo "Every MyReader release is signed with the same certificate. If the certificate"
             echo "fingerprint ever differs, do not install the file."
           } > dist/notes.md
           cat dist/notes.md
@@ -160,9 +172,9 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
-          gh release create "$GITHUB_REF_NAME" "dist/MyPDF-$VERSION.apk" \
+          gh release create "$GITHUB_REF_NAME" "dist/MyReader-$VERSION.apk" \
             --repo "$GITHUB_REPOSITORY" \
             --verify-tag \
-            --title "MyPDF $VERSION" \
+            --title "MyReader $VERSION" \
             --notes-file dist/notes.md \
             --latest

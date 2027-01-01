@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MyPDF"
+rootProject.name = "MyReader"
 include(":app")

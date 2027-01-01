@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.sw00t.mypdf"
+    namespace = "io.github.sw00t.myreader"
     // Compile against Android 17 QPR2 (37.2). This only affects which APIs are
     // visible at build time; runtime behavior is set by targetSdk below.
     compileSdk {
@@ -14,12 +14,12 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.sw00t.mypdf"
-        // Android 17 first. Lowering this is tracked in the README roadmap.
-        minSdk = 37
+        applicationId = "io.github.sw00t.myreader"
+        // Android 12 is the oldest version whose PDF component Google still updates.
+        minSdk = 31
         targetSdk = 37
-        versionCode = 4
-        versionName = "0.2.2"
+        versionCode = 5
+        versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

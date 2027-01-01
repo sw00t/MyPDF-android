@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        MyPDF requests no permissions at all. Documents arrive only through the
+        MyReader requests no permissions at all. Documents arrive only through the
         system file picker or an explicit "Open with" / "Share" from another app,
         which grants temporary read access to that single file.
 
@@ -42,7 +42,8 @@
         android:usesCleartextTraffic="false"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="true"
-        android:theme="@style/Theme.MyPDF">
+        android:theme="@style/Theme.MyReader"
+        tools:targetApi="33">
 
         <!--
             EmojiCompat's default initializer asks the Google Play Services font
